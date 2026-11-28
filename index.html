@@ -2262,11 +2262,16 @@ notify pgrst, 'reload schema';`;
                     else if (sortBy === 'name-asc') activeSubs.sort((a, b) => a.localeCompare(b));
 
                     listEl.innerHTML = activeSubs.map(sc => {
-                        const subItemsHtml = subGroups[sc].map(it => `
-                            <div class="flex items-center justify-between gap-2 bg-card border border-subtle rounded-lg px-3 py-2.5">
+                        const subItemsHtml = subGroups[sc].map(it => {
+                            const isPaid = Boolean(it.paid);
+                            return `
+                            <div class="flex items-center justify-between gap-2.5 bg-card border border-subtle rounded-lg px-3 py-2.5 ${isPaid ? 'opacity-75' : ''} transition">
+                                <button type="button" data-action="toggle-budget-paid" data-id="${escapeHTML(it.id)}" aria-label="${isPaid ? 'Mark as unpaid' : 'Mark as paid'}" aria-pressed="${isPaid}" class="w-6 h-6 rounded-md border flex items-center justify-center shrink-0 transition ${isPaid ? 'bg-emerald-500 border-emerald-500 text-zinc-950' : 'bg-elevated border-strong hover:border-emerald-500 text-transparent'}">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                </button>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-xs sm:text-sm font-medium text-ink-primary truncate">${escapeHTML(it.name)}</p>
-                                    <p class="font-mono text-xs font-semibold text-ink-secondary mt-0.5">${formatMYR(it.amount)}</p>
+                                    <p class="text-xs sm:text-sm font-medium truncate ${isPaid ? 'line-through text-ink-muted' : 'text-ink-primary'}">${escapeHTML(it.name)}</p>
+                                    <p class="font-mono text-xs font-semibold mt-0.5 ${isPaid ? 'text-emerald-500' : 'text-ink-secondary'}">${formatMYR(it.amount)}</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" data-action="edit-budget" data-id="${escapeHTML(it.id)}" aria-label="Edit Budget" class="w-9 h-9 rounded-lg bg-elevated border border-subtle hover:border-strong flex items-center justify-center text-ink-secondary hover:text-ink-primary transition">
@@ -2277,7 +2282,8 @@ notify pgrst, 'reload schema';`;
                                     </button>
                                 </div>
                             </div>
-                        `).join('');
+                        `;
+                        }).join('');
 
                         return `
                             <details class="group bg-elevated border border-subtle rounded-xl overflow-hidden">
@@ -3155,8 +3161,8 @@ notify pgrst, 'reload schema';`;
                 curr.incomes = prev.incomes.map(i => ({
                     id: generateId('inc'),
                     source: i.source,
-                    date: i.date || curr.cycle.startDate,
-                    amount: Number(i.amount) || 0
+                    amount: Number(b.amount) || 0,
+                    paid: false
                 }));
                 curr.budgets = prev.budgets.map(b => ({
                     id: generateId('bud'),
@@ -3276,6 +3282,14 @@ notify pgrst, 'reload schema';`;
                             showToast('Income removed');
                         } else if (act === 'edit-budget') {
                             openBudgetModal(id);
+                        } else if (act === 'toggle-budget-paid') {
+                            const item = m.budgets.find(b => b.id === id);
+                            if (item) {
+                                item.paid = !item.paid;
+                                saveState();
+                                renderBudgetPage();
+                                showToast(item.paid ? 'Marked as paid' : 'Marked as unpaid');
+                            }
                         } else if (act === 'delete-budget') {
                             m.budgets = m.budgets.filter(b => b.id !== id);
                             saveState();
