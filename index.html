@@ -224,9 +224,16 @@
 
         /* Mobile Responsive Refinements & Anti-Zoom Ergonomics */
         @media (max-width: 768px) {
-            input, select, textarea {
+            input, textarea {
                 font-size: 16px !important;
             }
+            select {
+                font-size: 12px !important;
+            }
+        }
+
+        select {
+            font-size: 12px !important;
         }
 
         @media (max-width: 640px) {
@@ -375,15 +382,15 @@
             <div class="bg-card border border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="section-title-fluid font-semibold text-ink-primary truncate">Monthly Income</h2>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <select id="sort-income-by" aria-label="Sort Monthly Income" class="h-11 px-3 rounded-xl bg-input border border-subtle text-xs font-medium text-ink-primary focus:outline-none">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <select id="sort-income-by" aria-label="Sort Monthly Income" class="h-9 px-3 rounded-xl bg-input border border-subtle text-xs font-medium text-ink-primary focus:outline-none">
                             <option value="newest">Sort</option>
                             <option value="amount-desc">High → Low</option>
                             <option value="amount-asc">Low → High</option>
                             <option value="name-asc">A → Z</option>
                         </select>
-                        <button type="button" id="btn-add-income" aria-label="Add Income" title="Add Income" class="w-11 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        <button type="button" id="btn-add-income" aria-label="Add Income" title="Add Income" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                         </button>
                     </div>
                 </div>
@@ -482,8 +489,8 @@
                         <h2 class="section-title-fluid font-semibold text-ink-primary">Financial Cycle</h2>
                         <p id="cycle-card-range" class="font-mono text-xs sm:text-sm text-ink-secondary mt-0.5 leading-snug">1 Nov 2026 – 30 Nov 2026</p>
                     </div>
-                    <button type="button" id="btn-open-cycle-card" aria-label="Pick Cycle Calendar" title="Pick Cycle Calendar" class="w-11 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <button type="button" id="btn-open-cycle-card" aria-label="Pick Cycle Calendar" title="Pick Cycle Calendar" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </button>
                 </div>
             </div>
@@ -503,8 +510,8 @@
             <div class="bg-card border border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-3">
                     <h2 class="section-title-fluid font-semibold text-ink-primary">Monthly Budget</h2>
-                    <button type="button" id="btn-add-budget" aria-label="Add Budget" title="Add Budget" class="w-11 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <button type="button" id="btn-add-budget" aria-label="Add Budget" title="Add Budget" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                     </button>
                 </div>
 
@@ -544,7 +551,7 @@
 
                 <!-- Sort Row -->
                 <div>
-                    <select id="sort-budget-by" class="ctrl-44 w-full px-3 rounded-xl bg-input border border-subtle text-xs font-medium text-ink-primary focus:outline-none">
+                    <select id="sort-budget-by" class="h-9 w-full px-3 rounded-xl bg-input border border-subtle text-xs font-medium text-ink-primary focus:outline-none">
                         <option value="newest">Sort: Latest Added</option>
                         <option value="amount-desc">Sort: Amount High</option>
                         <option value="amount-asc">Sort: Amount Low</option>
@@ -612,8 +619,8 @@
             <div class="bg-card border border-subtle rounded-2xl p-4 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="section-title-fluid font-semibold text-ink-primary">Subcategory Breakdown</h2>
-                    <select id="analysis-subcat-filter" class="h-9 px-3 rounded-xl bg-input border border-subtle text-xs font-medium text-ink-primary focus:outline-none">
-                        <option value="ALL">All Categories</option>
+                    <select id="analysis-subcat-filter" class="h-8 px-2.5 rounded-lg bg-input border border-subtle text-[11px] font-medium text-ink-primary focus:outline-none">
+                        <option value="ALL">All</option>
                         <option value="Commitment">Commitment</option>
                         <option value="Wants">Wants</option>
                         <option value="Savings">Savings</option>
@@ -645,11 +652,11 @@
             <div class="bg-card border border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="section-title-fluid font-semibold text-ink-primary">Cycle Breakdown</h2>
-                    <div class="flex items-center gap-2">
-                        <select id="history-year-filter" aria-label="Filter Cycle History by Year" class="h-9 px-3 rounded-xl bg-input border border-subtle font-mono text-xs font-medium text-ink-primary focus:outline-none">
+                    <div class="flex items-center gap-1.5">
+                        <select id="history-year-filter" aria-label="Filter Cycle History by Year" class="h-8 px-2 rounded-lg bg-input border border-subtle font-mono text-[11px] font-medium text-ink-primary focus:outline-none">
                             <!-- Populated dynamically by year -->
                         </select>
-                        <button type="button" id="btn-export-all-csv" class="h-9 px-3 rounded-xl bg-elevated hover:border-strong border border-subtle text-xs font-medium text-ink-primary transition">CSV</button>
+                        <button type="button" id="btn-export-all-csv" class="h-8 px-2.5 rounded-lg bg-elevated hover:border-strong border border-subtle text-[11px] font-medium text-ink-primary transition">CSV</button>
                     </div>
                 </div>
 
@@ -689,8 +696,8 @@
                         <h2 class="section-title-fluid font-semibold text-ink-primary">Loan Tracker</h2>
                         <p class="text-xs text-ink-muted mt-0.5">Accumulated Loans</p>
                     </div>
-                    <button type="button" id="btn-add-loan" aria-label="Add Loan" title="Add Loan" class="w-11 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <button type="button" id="btn-add-loan" aria-label="Add Loan" title="Add Loan" class="w-9 h-9 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-semibold flex items-center justify-center shrink-0 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                     </button>
                 </div>
 
@@ -1240,6 +1247,7 @@ notify pgrst, 'reload schema';`;
             let activePage = 'home';
             let activeBudgetTab = 'Commitment';
             let selectedHistoryYear = 'ALL';
+            const openBudgetSubcats = new Set();
 
             // Inline Calculator State per Modal
             const calcStates = {
@@ -2262,6 +2270,8 @@ notify pgrst, 'reload schema';`;
                     else if (sortBy === 'name-asc') activeSubs.sort((a, b) => a.localeCompare(b));
 
                     listEl.innerHTML = activeSubs.map(sc => {
+                        const drawerKey = `${activeBudgetTab}:${sc}`;
+                        const isOpenAttr = openBudgetSubcats.has(drawerKey) ? ' open' : '';
                         const subItemsHtml = subGroups[sc].map(it => {
                             const isPaid = Boolean(it.paid);
                             return `
@@ -2286,7 +2296,7 @@ notify pgrst, 'reload schema';`;
                         }).join('');
 
                         return `
-                            <details class="group bg-elevated border border-subtle rounded-xl overflow-hidden">
+                            <details data-subcat-key="${escapeHTML(drawerKey)}"${isOpenAttr} class="group bg-elevated border border-subtle rounded-xl overflow-hidden">
                                 <summary class="list-none cursor-pointer px-4 py-3.5 flex items-center justify-between gap-3 select-none">
                                     <div class="flex items-center gap-2 min-w-0">
                                         <svg class="w-4 h-4 text-ink-secondary transition-transform duration-200 group-open:rotate-90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -2358,7 +2368,7 @@ notify pgrst, 'reload schema';`;
                     if (selectedHistoryYear !== 'ALL' && !availableYears.includes(selectedHistoryYear)) {
                         selectedHistoryYear = availableYears[0] || 'ALL';
                     }
-                    yearSelect.innerHTML = `<option value="ALL"${selectedHistoryYear === 'ALL' ? ' selected' : ''}>All Years</option>` +
+                    yearSelect.innerHTML = `<option value="ALL"${selectedHistoryYear === 'ALL' ? ' selected' : ''}>All</option>` +
                         availableYears.map(yr => `<option value="${escapeHTML(yr)}"${selectedHistoryYear === yr ? ' selected' : ''}>${escapeHTML(yr)}</option>`).join('');
                 }
 
@@ -3285,6 +3295,8 @@ notify pgrst, 'reload schema';`;
                         } else if (act === 'toggle-budget-paid') {
                             const item = m.budgets.find(b => b.id === id);
                             if (item) {
+                                const sc = SUBCATEGORIES.includes(item.subcategory) ? item.subcategory : 'Self';
+                                openBudgetSubcats.add(`${activeBudgetTab}:${sc}`);
                                 item.paid = !item.paid;
                                 saveState();
                                 renderBudgetPage();
@@ -3417,6 +3429,14 @@ notify pgrst, 'reload schema';`;
                 });
 
                 // Sorting, Filtering & Search
+                document.getElementById('budget-list-container')?.addEventListener('toggle', (e) => {
+                    const detailsEl = e.target;
+                    if (detailsEl && detailsEl.matches && detailsEl.matches('details[data-subcat-key]')) {
+                        const key = detailsEl.getAttribute('data-subcat-key');
+                        if (detailsEl.open) openBudgetSubcats.add(key);
+                        else openBudgetSubcats.delete(key);
+                    }
+                }, true);
                 document.getElementById('sort-income-by')?.addEventListener('change', renderIncomePage);
                 document.getElementById('sort-budget-by')?.addEventListener('change', renderBudgetPage);
                 document.getElementById('ledger-search-input')?.addEventListener('input', renderAnalysisPage);
