@@ -318,7 +318,6 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         </div>
                         <p id="summary-total-income" class="kpi-fluid font-mono font-bold text-ink-primary">RM 0.00</p>
-                        <p id="summary-income-count" class="text-[11px] font-mono text-ink-muted">0 entries</p>
                     </div>
 
                     <!-- Total Budget Allocation -->
@@ -347,31 +346,15 @@
                 </div>
             </div>
 
-            <!-- Category Plan Snapshot -->
+            <!-- Plan Category -->
             <div class="bg-card border border-subtle rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="section-title-fluid font-semibold text-ink-primary">Category Plan Snapshot</h2>
+                    <h2 class="section-title-fluid font-semibold text-ink-primary">Plan Category</h2>
                     <span class="text-xs text-ink-muted">Target vs Actual</span>
                 </div>
 
                 <div id="home-snapshot-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <!-- Rendered dynamically -->
-                </div>
-
-                <!-- Quick Navigation Actions -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-                    <button type="button" data-nav="income" class="ctrl-44 px-3 rounded-xl bg-elevated hover:border-strong border border-subtle text-xs font-medium text-ink-primary flex items-center justify-center gap-2 transition">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span>Income Plan</span>
-                    </button>
-                    <button type="button" data-nav="budget" class="ctrl-44 px-3 rounded-xl bg-elevated hover:border-strong border border-subtle text-xs font-medium text-ink-primary flex items-center justify-center gap-2 transition">
-                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-                        <span>Monthly Budget</span>
-                    </button>
-                    <button type="button" data-nav="analysis" class="col-span-2 sm:col-span-1 ctrl-44 px-3 rounded-xl bg-elevated hover:border-strong border border-subtle text-xs font-medium text-ink-primary flex items-center justify-center gap-2 transition">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span>Cycle Analysis</span>
-                    </button>
                 </div>
             </div>
         </section>
@@ -1988,9 +1971,6 @@ notify pgrst, 'reload schema';`;
 
                 const incEl = document.getElementById('summary-total-income');
                 if (incEl) incEl.textContent = formatMYR(totalIncome);
-
-                const incCnt = document.getElementById('summary-income-count');
-                if (incCnt) incCnt.textContent = `${m.incomes.length} ${m.incomes.length === 1 ? 'entry' : 'entries'}`;
 
                 const budEl = document.getElementById('summary-total-budget');
                 if (budEl) budEl.textContent = formatMYR(totalBudget);
